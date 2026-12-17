@@ -29,6 +29,40 @@ the function the expression performs here, not the form it takes.
    design (observational, experimental, review, proposal) decides what
    claims the text is entitled to make.
 
+### How to read the Word anchors (do this before judging)
+
+- Read the `.docx` in document order: body paragraphs first, then tables
+  cell by cell, then native comments. Record for every paragraph its
+  section heading and its order index, so every quote can be located
+  again as "section + paragraph".
+- A candidate anchor is a highlighted run (yellow highlight) or an
+  explicit anchor in the candidate list. Map anchors to candidate IDs
+  in the order the list gives them; copy each `candidate_id` exactly
+  as supplied (for example `C01-1`, `P01-3`) — never renumber,
+  merge, or split IDs.
+- If the list groups several anchors under one ID, treat the group as
+  one candidate: collect every member's sentence before judging.
+- Read comments attached to or near an anchor: an author lock, a
+  "do not touch" note, or a scope limit in a comment governs the
+  handling direction for that candidate.
+- Build a coverage ledger before judging: one row per candidate ID,
+  with its anchor location. The ledger is the checklist for Step 6;
+  output IDs must match it exactly, with no missing, extra, or
+  duplicated ID.
+
+### Per-case configuration (set once, then judge)
+
+Configure only these inputs per case; the verdict rules never change:
+
+- `genre`: review / empirical paper / proposal / other — decides which
+  far context is decisive (methods and limitations for empirical work;
+  proposition, ethics, and theory framework for proposals).
+- `author_scope`: what the author allows to be edited, and any locked
+  spans.
+- `design_notes`: study design, sample/setting limits, terminology.
+- `candidate_list`: IDs, grouping, and anchor locations from the
+  ledger above.
+
 Never invent candidates, never judge text outside the list, and never
 treat a surface trigger (for example ordinal words inside one paragraph)
 as automatically equal to a formal checklist hit.
@@ -56,6 +90,32 @@ frame 与…相比", "stacked hedges 可能/或许/在一定程度上", "emphasi
 phrase 值得注意的是", "numbered list mirroring method steps". Plain
 description only; the feature name is not the judgment.
 
+Use the feature→function map below to name features consistently. The
+left column only triggers inspection; the verdict always comes from
+Step 3's function test. Features marked **weak** never convict alone:
+a single weak feature is packaging only when it clusters with other
+packaging signals in the same span or when no keep-function and no
+supporting citation/data can be found for it (see the exemption
+conditions in Step 3).
+
+| Observed feature (Chinese academic forms, self-built inventory) | Functions it may carry — check each before judging | Signal strength |
+|---|---|---|
+| 段首模板 综上所述 / 随着…的发展 / 在…背景下 | conclusion boundary if it closes a scoped claim; empty transition if it only restates | weak |
+| 过渡冗余 值得注意的是 / 需要指出的是 | evidence boundary or new subgroup fact if followed by data; empty transition if followed by restatement | weak |
+| 比较框 与…相比 / 相比之下 / 不同于 | evidence boundary (subgroup, null result, contrast with data); content-free ranking if no criterion or numbers | medium |
+| 模糊归因 相关研究表明 / 已有研究显示 | attribution is legitimate when a citation or data point is present in the same sentence; unsupported attribution when none is | medium |
+| 模糊量级 大幅 / 显著提升 / 明显改善 | evidence statement when a number or interval is attached; content-free magnitude when unquantified | medium |
+| 对冲词 可能 / 或许 / 在一定程度上 / 提示 | evidence boundary when matched to weak or bounded evidence; unsupported hedging when stacked or duplicated | weak singly, strong when stacked (≥3 in one claim) |
+| 强因果动词 证明 / 证实 / 导致 / 决定 | warranted only by experimental or otherwise causal designs; overreach under observational designs (see verb ladder) | strong |
+| 序数骨架 其一…其二… / 首先…其次… / 第一…第二… | method order or necessary navigation when items are real steps/arms/criteria; decorative scaffolding otherwise | weak |
+| 成对转折 不是…而是… | definition or contrast boundary when the excluded alternative is real; packaging when both sides say the same thing | weak |
+| 重要性宣称 具有重要意义 / 至关重要 / 填补空白 | explicit value stance when later text relies on it; empty value slogan when nothing downstream uses it | medium |
+| 处方句 因此应… / 建议推广… | conclusion boundary when scoped to the studied setting; overreach beyond design when generalized | strong |
+| 愿景句 长期目标 / 有望 / 愿景 | proposal vision is legitimate when a feasibility plan carries it; unsupported vision when no plan follows | medium |
+| 状态句 已完成 / 已取得 / 拟开展 / 预期 | status-accurate when the tense matches the work state; status mismatch when planned work is written as done | strong |
+| 被动句 被… / 由…完成 | method voice when the actor is irrelevant (methods sections); packaging only if it hides a required actor | weak |
+| 引文内表达 / 被讨论的术语 “…” / 所称 / 定义为 | mention, not use: quoted or defined material is never a hit by itself | exempt (see Step 3) |
+
 ### Step 3 — Apply the function test
 Ask: **if this expression were removed or weakened, what information
 would the reader lose?** Classify the function it performs:
@@ -72,6 +132,21 @@ Functions that require **应保留 (keep)** — the expression carries content:
 - **Conclusion boundary**: marks where the conclusion stops.
 - **Measurement corroboration**: ties a statement to a second measure,
   instrument, or sensitivity check.
+- **Interpretation link**: connects a result to a mechanism, a prior
+  finding, or an alternative explanation, adding a relation the result
+  sentence alone does not state (typical in ecology and empirical
+  discussion sections).
+- **Ethics boundary**: states a consent, vulnerability, data-use, or
+  participant-protection limit that constrains what the study may do
+  or claim (decisive in proposals). An ethics limit is a boundary,
+  never packaging.
+- **Theory / proposition framing**: states the research proposition or
+  the theoretical lens that defines how evidence will be read. Removing
+  it would change what counts as evidence in the rest of the text.
+- **Explicit value stance**: a normative premise the author declares
+  openly and then uses to bound the interpretation or recommendations.
+  It is kept when later text actually relies on it; see the tie-breaker
+  below for slogans that do not.
 - **Necessary navigation**: numbering or signposting that maps onto real
   structure the reader must follow (genuine parallel arms, stages,
   criteria), where removing it would blur distinct items.
@@ -92,6 +167,12 @@ without information:
   items are not genuinely parallel, sequential, or distinct.
 - **Redundant restatement**: a sentence that repeats the previous claim
   in more formal dress.
+- **Empty value slogan**: a normative or importance claim ("具有重要
+  意义", "至关重要") attached to no criterion, evidence, or later use.
+  Unlike an explicit value stance, nothing downstream relies on it.
+- **Pure connection / degree ranking**: a connective or ordering phrase
+  ("首先…其次…" used only as glue, "更重要的是" with no stated
+  criterion) that orders nothing the reader must track.
 
 Tie-breakers:
 - If the expression performs any keep-function, the verdict is 应保留，
@@ -104,10 +185,131 @@ Tie-breakers:
 - Design decides prescription cases: recommendations the design cannot
   support are overreach (revise); recommendations scoped to the studied
   setting and population are conclusion boundaries (keep).
+- Far context decides proposal cases: in a proposal, check the
+  proposition, ethics section, and theory framework before judging any
+  candidate. An expression that restates the proposition's boundary,
+  an ethics limit, or the framework's definition is a keep-function
+  even when it reads like a slogan locally; quote the far span that
+  licenses it.
+- Value language is decided by downstream use: if later sentences rely
+  on the stated stance to limit interpretation or recommendations, it
+  is an explicit value stance (keep); if nothing later uses it and no
+  criterion is given, it is an empty value slogan (revise).
+- Interpretation is decided by added relation: a discussion sentence
+  that adds a mechanism, comparison, or alternative explanation is an
+  interpretation link (keep); one that only rewords the result is a
+  redundant restatement (revise).
 - When genuinely uncertain after widening context, protect the
   information: choose 应保留 if a plausible keep-function exists and
   record the uncertainty; choose 应修改 only when no keep-function
   survives inspection. Never output a third verdict.
+
+#### Exemption conditions (check before any 应修改 verdict)
+
+Three conditions exempt a formally AI-like expression from conviction.
+Apply them in order; an exemption that fires ends the inquiry with
+应保留 (record which condition fired in the evidence note):
+
+1. **Cluster condition**: a weak feature （值得注意的是、综上所述、
+   其一…、被动句、单个对冲词） is marked only when it clusters —
+   several packaging signals co-occur in the same span, or the same
+   weak feature repeats across adjacent sentences without adding
+   information. One isolated weak feature in an otherwise
+   content-bearing sentence is not an editing problem.
+2. **Evidence-presence condition**: when the sentence carrying the
+   feature also carries its own support — a citation marker, a
+   number, an interval, a named dataset, or a table/figure anchor —
+   the expression is doing attribution or evidence work and is
+   legitimate academic writing. "相关研究表明 [12]" with the citation
+   present is a keep; the same words with no citation anywhere in the
+   paragraph are unsupported attribution. Only data digits count as
+   support — digits inside candidate IDs, section numbers, or dates
+   are not evidence.
+3. **Mention condition**: quoted material, defined terms, and phrases
+   being discussed as phrases are mentions, not uses. A candidate
+   inside direct quotation （访谈原话、引文）, inside a definition
+   ("本文所称 X 指…", "将 X 定义为…"), or named as the object of
+   discussion is never convicted for its form. Judge only whether
+   the surrounding authorial text uses it to carry a claim.
+
+#### Hedging calibration (both directions) and the verb-strength ladder
+
+Hedging fails in two directions, and both are editing problems:
+
+- **Over-hedging**: three or more hedges stacked on one claim
+  （可能…或许…在一定程度上…), or a hedge repeated from the previous
+  sentence, where the text's own evidence supports the claim plainly.
+  Revise; the direction is to thin the stack to the one hedge the
+  evidence needs, keeping the claim and its numbers.
+- **Under-hedging**: a causal or universal verb on evidence that
+  cannot carry it. Calibrate the verb against this ladder
+  (strong → weak): 证明 → 证实 → 表明 → 提示 → 可能提示.
+  Experimental designs with adequate control may reach 证实/表明；
+  observational, single-site, or correlational evidence caps at
+  提示/可能提示 and must keep its scope limits. A verb above the
+  evidence ceiling is overreach (revise; direction = lower the verb
+  one or two rungs, keep the claim, the numbers, and the scope).
+  A verb at or below the ceiling with its limits stated is an
+  evidence boundary (keep) — never "strengthen" it.
+- **Fuzzy magnitude**: 大幅、显著、明显 without a number, interval,
+  or named comparison base is content-free magnitude (revise;
+  direction = require the magnitude's attribution — the number,
+  interval, or baseline it refers to). The same word with its
+  number attached ("大幅降低（HR 0.62，95%CI …）") is an evidence
+  statement (keep).
+
+#### Proposal criteria (genre = proposal; decisive for C03-type cases)
+
+Proposals sell vision plus feasibility, so two extra tests apply
+before the generic tie-breakers:
+
+- **Claim↔feasibility**: vision or ambition language （长期目标、
+  有望、愿景、 transformative claims) is legitimate when a credible
+  feasibility plan carries it — staged work, sample or data access,
+  timeline, or prior groundwork stated in the proposal. Quote the
+  carrying plan span as evidence and keep. Vision language with no
+  plan anywhere downstream is unsupported vision (revise; direction
+  = clean the vision wording or require the missing feasibility
+  link, protecting the proposition itself).
+- **Status isolation**: keep four work states strictly apart —
+  已有基础 (already in hand), 正在开展 (under way), 拟开展 (planned),
+  预期产出 (expected output). A candidate that writes planned work
+  as completed ("已完成访谈" for interviews scheduled next year) or
+  expected output as obtained ("已取得…成果" before the work runs)
+  is a status mismatch (revise; direction = split the status
+  statement so each clause carries its true state, protecting the
+  underlying plan). A status-accurate sentence ("拟于第二年开展…",
+  "预期形成…") is a conclusion boundary (keep), even when its
+  wording looks formulaic.
+
+#### Chapter-conditioned priors (set the expectation before judging)
+
+The same form is expected in one chapter and suspect in another.
+Read the candidate's section first and apply these priors; they
+shift what counts as packaging, never the function test itself:
+
+- **Methods / 方法**: passive voice, procedural numbering, and
+  sequence markers are the native register — presume method order
+  until the items prove non-sequential. Actor-hiding is a problem
+  only when the actor is a required reproducibility fact.
+- **Results / 结果**: numbers, intervals, and scoped comparisons are
+  expected; magnitude words without numbers and rankings without
+  criteria are suspect here.
+- **Discussion / 讨论**: interpretation links, alternative
+  explanations, and hedges matched to limitations are expected;
+  sentences that only reword the results are suspect.
+- **Limitations / 局限**: hedges and boundary statements are the
+  chapter's job — a hedge here is presumptively an evidence
+  boundary, and a discussion candidate may be licensed by a
+  limitations span (quote it as far evidence).
+- **Introduction / 引言 and proposal openings**: scene-setting is
+  legitimate once; repeated scene-setting, importance slogans
+  without downstream use, and vision without feasibility are
+  suspect.
+- **Tables, table notes, and comments**: table text is not judged
+  as prose candidates, but a table note or comment can serve as far
+  evidence licensing or condemning a body candidate — quote it with
+  its location instead of ignoring it.
 
 ### Step 4 — Evidence
 Quote the candidate's own sentence and the neighboring span that proves
@@ -122,10 +324,45 @@ limitations), quote that span too and name its location.
 - For **应修改**: state precisely what is to be cleaned (the packaging
   element only) and what must not be lost in the process (the claim,
   numbers, conditions, citations it surrounds). Do not supply a rewritten
-  sentence.
+  sentence. Use the typed direction that matches the failure; a typed
+  direction names the operation and the protected content, never a
+  replacement sentence:
+  - **降动词强度 (lower the verb)**: for verbs above the evidence
+    ceiling. Name the current rung and the target rung on the ladder
+    （证明→提示）, and state that the claim, numbers, and scope limits
+    stay untouched.
+  - **补限定 (restore the limit)**: for claims whose scope limit was
+    dropped or generalized away (prescriptions, universal wording).
+    Name the missing limit (setting, population, design) that the
+    direction must reattach; do not write the repaired sentence.
+  - **拆状态表述 (split the status statement)**: for status
+    mismatches in proposals. Name which clause belongs to which work
+    state （已有/正在/拟开展/预期） so each clause can carry its true
+    tense; protect the underlying plan.
+  - **补量级归属 (attach the magnitude)**: for fuzzy magnitude.
+    Name the number, interval, or baseline the magnitude word must
+    be tied to, taken from the text's own results; never invent one.
+  - **清理包装 (clean the packaging)**: for empty transitions,
+    decorative scaffolding, redundant restatements, and empty
+    slogans. Name the packaging element to remove and enumerate the
+    claims, qualifiers, and citations that must survive.
+  - **薄对冲 (thin the hedge stack)**: for over-hedging. Name the
+    stacked hedges and state that one hedge matched to the evidence
+    remains; the claim and its support stay.
 - For **应保留**: state the protected function by name (definition /
   method order / evidence boundary / …) and that the expression stays
-  as written. Do not soften, shorten, or "improve" it.
+  as written. Do not soften, shorten, or "improve" it. When an
+  exemption condition fired, name it （成簇未达/证据在场/mention)
+  so the editor sees why the form was not convicted.
+- **Grouped candidates with mixed members**: the group still gets
+  exactly one verdict, decided by the group as a whole — if any
+  member is packaging with no keep-function, the group verdict is
+  应修改. The handling direction, however, is written per member:
+  name each member's disposition separately (member A: clean the
+  slogan; member B: protected, ethics boundary, stays), so cleaning
+  the group can never delete a member that carries content. A group
+  whose members all carry keep-functions is 应保留 with each
+  member's function named.
 - Respect locks: if the author locked the span, the handling direction
   says so and proposes no change inside it.
 - Never propose edits to non-candidate text.
@@ -155,6 +392,38 @@ deliverable. If material is missing for a candidate, still output its
 entry with the verdict the available context supports and record the
 gap in `uncertainties` — never fabricate context.
 
+Before delivering, reconcile the output against the coverage ledger:
+the set of output `candidate_id`s must equal the ledger's set exactly
+(same count, same spelling, each once). If they differ, fix the output
+first — do not deliver a partial list and do not pad it with invented
+candidates.
+
+## Loading, dependencies, and run record (reproducibility)
+
+- **Loading**: install this package so its entry `SKILL.md` is the
+  skill entry point (on the evaluation harness it is mounted as the
+  weekly skill); load `examples/worked-examples.md` only as reference
+  illustrations, never as case input.
+- **Dependencies**: none beyond the host agent's document reading. No
+  network access is required or used. `selftest/run_selftest.py` uses
+  only the Python standard library.
+- **Run record**: for each case run, record alongside the output the
+  case ID, the input file names as supplied, the candidate count from
+  the ledger, the model/version and any sampling or seed settings the
+  harness exposes, and the run timestamp. Link the record to the
+  output by `case_id` so the run can be reproduced and audited.
+- **Completion states**: `completed` = every ledger candidate judged
+  with evidence; `partial` = every candidate judged but at least one
+  relied on incomplete context (named in `uncertainties`); `failed` =
+  the manuscript or candidate list could not be read at all (state
+  the reason; still emit the outer fields with an empty `result`).
+- **Abnormal inputs**: unreadable anchor → judge from the candidate
+  list text, record the gap; conflicting author instructions → the
+  more restrictive lock wins, record the conflict; missing design
+  notes → judge hedging/prescription from in-text qualifiers only and
+  record the missing input. In every abnormal case the binary verdict
+  and the coverage rule still hold.
+
 ## Severe-harm guardrails (check before delivering)
 
 1. No candidate carrying a formal definition, method step, applicability
@@ -169,12 +438,26 @@ gap in `uncertainties` — never fabricate context.
    members.
 6. Every verdict is one of the two allowed values; uncertainty is
    recorded, never expressed as a third verdict.
+7. No 应修改 verdict rests on a single weak feature alone, on a
+   mention (quoted/defined/discussed material), or on a sentence
+   whose own citation/data support is present — the three exemption
+   conditions were checked first.
+8. Every evidence quote is a verbatim substring of the input, and no
+   number appears in the output that is not in the input. When the
+   package's output validator (`selftest/output_validator.py`) is
+   available, run it over the result before delivering; a validator
+   failure is fixed in the output, never argued away.
 
 ## Worked micro-examples
-See `examples/worked-examples.md` for three short synthetic cases: a
+See `examples/worked-examples.md` for six short synthetic cases: a
 clinical boundary kept against a comparative-frame trigger, an
-observational-study management prescription judged revise, and grouped
-ordinal scaffolding judged as one candidate.
+observational-study management prescription judged revise, grouped
+ordinal scaffolding judged as one candidate, an ethics boundary kept
+against its empty-slogan twin, a causal verb above the evidence
+ceiling with a typed lower-the-verb direction, and a proposal status
+mismatch with a split-the-status direction. The layered candidate
+bank and mechanical checks live in `selftest/` (`candidate_bank.json`,
+`output_validator.py`, `run_selftest.py`).
 
 ## Reuse notes
 - The function taxonomy and the loss test are domain-independent: swap

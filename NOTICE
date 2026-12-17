@@ -1,0 +1,33 @@
+NOTICE — design attribution for ai-feature-context-judge
+
+This skill's core design (function test, coverage ledger, severe-harm
+guardrails) is original to its authors. The following open-source
+projects contributed design ideas (methods, structures, and evaluation
+approaches) that were adapted with all criteria text and examples
+written from scratch; no repository text, examples, or code is copied:
+
+- conorbronsdon/avoid-ai-writing — MIT License
+  (evaluation layering, per-rule false-positive method, mention/use
+  distinction)
+- matsuikentaro1/humanizer_academic — MIT License
+  (preserve-exemption conditions, two-direction hedge calibration,
+  standard-library checker design; selftest/output_validator.py is an
+  original implementation following that design)
+- AIScientists-Dev/academic-humanizer — MIT License
+  (claim-evidence verb ladder structure, proposal claim-feasibility
+  criterion)
+- blader/humanizer — MIT License
+  (weak-signal corroboration rule, A/B test protocol)
+- xiaofenggan01/aigc-reduce — MIT License
+  (Chinese feature-inventory organization)
+- zkrun/academic-humanizer-zh — MIT License
+  (surface/semantic two-track structure, citation-proximity idea)
+- gongyu0918-debug/chinese-academic-writing-skill — MIT License
+  (proposal work-status isolation concept)
+
+MIT License (summary): Permission is hereby granted, free of charge,
+to any person obtaining a copy of the referenced software and
+associated documentation files, to deal in the software without
+restriction, subject to including the copyright notice and this
+permission notice in copies or substantial portions. The software is
+provided "as is", without warranty of any kind.

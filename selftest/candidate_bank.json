@@ -1,0 +1,648 @@
+{
+  "bank_version": "v3-2026-12-17",
+  "entries": [
+    {
+      "candidate_span": "与安慰剂相比，该疗法在65岁以上合并肾功能不全的患者中未显示额外获益",
+      "context": "亚组分析显示，与安慰剂相比，该疗法在65岁以上合并肾功能不全的患者中未显示额外获益（HR 0.98，95%CI 0.84–1.15）。",
+      "expected_function": "evidence boundary + negation scope",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-01",
+      "layer": "C01",
+      "section": "结果",
+      "trigger_rules": [
+        "comparative-with-data",
+        "evidence-presence"
+      ],
+      "twin_of": "B-C01-02"
+    },
+    {
+      "candidate_span": "与传统方案相比，新方案更具优势",
+      "context": "综合来看，与传统方案相比，新方案更具优势，值得在临床中优先考虑。",
+      "expected_function": "content-free ranking",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-02",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "comparative-no-data"
+      ],
+      "twin_of": "B-C01-01"
+    },
+    {
+      "candidate_span": "相关研究表明，早期干预可使复发率下降12%[12]",
+      "context": "相关研究表明，早期干预可使复发率下降12%[12]，且该效应在两项独立队列中方向一致。",
+      "expected_function": "attribution with evidence present",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-03",
+      "layer": "C01",
+      "section": "引言",
+      "trigger_rules": [
+        "evidence-presence"
+      ],
+      "twin_of": "B-C01-04"
+    },
+    {
+      "candidate_span": "相关研究表明，早期干预对预后有积极作用",
+      "context": "相关研究表明，早期干预对预后有积极作用，这一观点已得到广泛认可。",
+      "expected_function": "unsupported attribution",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-04",
+      "layer": "C01",
+      "section": "引言",
+      "trigger_rules": [
+        "attribution-no-citation"
+      ],
+      "twin_of": "B-C01-03"
+    },
+    {
+      "candidate_span": "结果可能提示早期干预存在获益",
+      "context": "该亚组样本量仅38例，结果可能提示早期干预存在获益，但置信区间较宽，尚不能排除无效。",
+      "expected_function": "evidence boundary (hedge matched to weak evidence)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-05",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "hedge-matched"
+      ],
+      "twin_of": "B-C01-06"
+    },
+    {
+      "candidate_span": "该干预可能或许在一定程度上大概能够降低复发风险",
+      "context": "三项随机对照试验一致显示复发率下降（合并HR 0.71）。该干预可能或许在一定程度上大概能够降低复发风险。",
+      "expected_function": "unsupported hedging (stacked)",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-06",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "hedge-stack"
+      ],
+      "twin_of": "B-C01-05"
+    },
+    {
+      "candidate_span": "现有证据证明了补充剂导致心血管事件减少",
+      "context": "本综述纳入的均为观察性队列研究。现有证据证明了补充剂导致心血管事件减少。",
+      "expected_function": "overreach beyond design (verb above ceiling)",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-07",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "verb-ceiling"
+      ]
+    },
+    {
+      "candidate_span": "两组之间未观察到显著差异",
+      "context": "主要终点分析中，两组之间未观察到显著差异（P=0.42），次要终点结果方向一致。",
+      "expected_function": "negation scope (null finding)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-08",
+      "layer": "C01",
+      "section": "结果",
+      "trigger_rules": [
+        "negation-finding"
+      ]
+    },
+    {
+      "candidate_span": "本文所称“早期干预”，指确诊后14天内启动的标准化随访方案",
+      "context": "本文所称“早期干预”，指确诊后14天内启动的标准化随访方案。",
+      "expected_function": "definition (mention)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-09",
+      "layer": "C01",
+      "section": "方法",
+      "trigger_rules": [
+        "mention-definition"
+      ]
+    },
+    {
+      "candidate_span": "受试者被随机分配至干预组与对照组",
+      "context": "符合纳入标准的受试者被随机分配至干预组与对照组，分配序列由独立统计人员保管。",
+      "expected_function": "method order (methods passive)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-10",
+      "layer": "C01",
+      "section": "方法",
+      "trigger_rules": [
+        "chapter-prior-methods"
+      ]
+    },
+    {
+      "candidate_span": "更重要的是，该方案在依从性方面表现更好",
+      "context": "更重要的是，该方案在依从性方面表现更好，临床医生应予以重视。",
+      "expected_function": "content-free ranking",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-11",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "ranking-no-criterion"
+      ]
+    },
+    {
+      "candidate_span": "值得注意的是，肾功能不全亚组的事件率反而更高（18.2%对11.5%）",
+      "context": "值得注意的是，肾功能不全亚组的事件率反而更高（18.2%对11.5%），与总体趋势相反。",
+      "expected_function": "evidence boundary (weak signal with data)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-C01-12",
+      "layer": "C01",
+      "section": "结果",
+      "trigger_rules": [
+        "weak-single",
+        "evidence-presence"
+      ],
+      "twin_of": "B-C01-13"
+    },
+    {
+      "candidate_span": "值得注意的是，上述结果再次说明了早期干预的价值",
+      "context": "值得注意的是，上述结果再次说明了早期干预的价值，这与前文的结论一致。",
+      "expected_function": "redundant restatement",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-13",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "restatement"
+      ],
+      "twin_of": "B-C01-12"
+    },
+    {
+      "candidate_span": "该方案大幅降低了患者的复发率",
+      "context": "该方案大幅降低了患者的复发率，为临床实践带来了新的选择。",
+      "expected_function": "content-free magnitude",
+      "expected_verdict": "应修改",
+      "genre": "review",
+      "id": "B-C01-14",
+      "layer": "C01",
+      "section": "讨论",
+      "trigger_rules": [
+        "fuzzy-magnitude"
+      ]
+    },
+    {
+      "candidate_span": "这一格局可能与林下层昆虫丰度随郁闭度上升有关，也可能反映了边缘效应的减弱",
+      "context": "冠层郁闭度与鸟类多样性呈正相关。这一格局可能与林下层昆虫丰度随郁闭度上升有关，也可能反映了边缘效应的减弱，两种机制在本数据中尚不能区分。",
+      "expected_function": "interpretation link",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-01",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "interpretation-link"
+      ],
+      "twin_of": "B-C02-02"
+    },
+    {
+      "candidate_span": "换言之，郁闭度越高的样地，鸟类多样性也越高",
+      "context": "冠层郁闭度与鸟类多样性呈正相关。换言之，郁闭度越高的样地，鸟类多样性也越高。",
+      "expected_function": "redundant restatement",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-02",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "restatement"
+      ],
+      "twin_of": "B-C02-01"
+    },
+    {
+      "candidate_span": "两种方法得到的物种丰富度排序一致（Spearman ρ=0.87）",
+      "context": "点计数与声学监测两种方法得到的物种丰富度排序一致（Spearman ρ=0.87），表明该格局不依赖于单一调查方法。",
+      "expected_function": "measurement corroboration",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-03",
+      "layer": "C02",
+      "section": "结果",
+      "trigger_rules": [
+        "measurement-corroboration"
+      ]
+    },
+    {
+      "candidate_span": "因此，各地保护区应全面推广该种植模式",
+      "context": "本研究为单点观察性调查。因此，各地保护区应全面推广该种植模式。",
+      "expected_function": "overreach beyond design",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-04",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "prescription-overreach"
+      ],
+      "twin_of": "B-C02-05"
+    },
+    {
+      "candidate_span": "在本保护区内，可考虑在现有郁闭度梯度上小范围试种",
+      "context": "本研究为单点观察性调查。在本保护区内，可考虑在现有郁闭度梯度上小范围试种，并同步监测鸟类响应。",
+      "expected_function": "conclusion boundary (scoped recommendation)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-05",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "scoped-recommendation"
+      ],
+      "twin_of": "B-C02-04"
+    },
+    {
+      "candidate_span": "郁闭度效应可能受调查季节限制",
+      "context": "郁闭度效应可能受调查季节限制。局限部分指出，本研究仅覆盖繁殖季，越冬期的格局可能不同。",
+      "expected_function": "evidence boundary (far evidence in limitations)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-06",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "far-evidence",
+        "hedge-matched"
+      ]
+    },
+    {
+      "candidate_span": "T1低郁闭、T2中郁闭、T3高郁闭",
+      "context": "样地按郁闭度分为三组：T1低郁闭、T2中郁闭、T3高郁闭，每组设置8个重复样方。",
+      "expected_function": "necessary navigation (real treatment groups)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-07",
+      "layer": "C02",
+      "section": "方法",
+      "trigger_rules": [
+        "numbering-real"
+      ]
+    },
+    {
+      "candidate_span": "其一，郁闭度与多样性相关；其二，边缘样地的物种组成不同；其三，声学监测与点计数结果一致",
+      "context": "其一，郁闭度与多样性相关；其二，边缘样地的物种组成不同；其三，声学监测与点计数结果一致。",
+      "expected_function": "decorative scaffolding",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-08",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "decorative-ordinals"
+      ]
+    },
+    {
+      "candidate_span": "鸟类多样性大幅提升",
+      "context": "种植模式调整后，鸟类多样性大幅提升，生态效益十分显著。",
+      "expected_function": "content-free magnitude",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-09",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "fuzzy-magnitude"
+      ]
+    },
+    {
+      "candidate_span": "郁闭度升高导致了鸟类多样性的增加",
+      "context": "郁闭度与多样性呈相关关系。由此可见，郁闭度升高导致了鸟类多样性的增加。",
+      "expected_function": "overreach beyond design (verb above ceiling)",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-10",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "verb-ceiling"
+      ]
+    },
+    {
+      "candidate_span": "相比之下，干旱年份的样地物种丰富度下降了23%（12.4对16.1种）",
+      "context": "相比之下，干旱年份的样地物种丰富度下降了23%（12.4对16.1种），湿润年份则无此下降。",
+      "expected_function": "evidence boundary (contrast with data)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-11",
+      "layer": "C02",
+      "section": "结果",
+      "trigger_rules": [
+        "comparative-with-data",
+        "evidence-presence"
+      ]
+    },
+    {
+      "candidate_span": "综上所述，郁闭度与鸟类多样性呈正相关",
+      "context": "综上所述，郁闭度与鸟类多样性呈正相关，边缘样地的物种组成有所不同，两种调查方法的结果一致。",
+      "expected_function": "redundant restatement",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-C02-12",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "restatement"
+      ]
+    },
+    {
+      "candidate_span": "也可能源于样地面积差异这一替代解释",
+      "context": "郁闭度效应也可能源于样地面积差异这一替代解释；控制面积后效应减弱但仍存在，提示面积不是全部原因。",
+      "expected_function": "interpretation link (alternative explanation)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-C02-13",
+      "layer": "C02",
+      "section": "讨论",
+      "trigger_rules": [
+        "interpretation-link"
+      ]
+    },
+    {
+      "candidate_span": "原始录音不向平台披露，编码后即删除可识别信息",
+      "context": "伦理部分承诺访谈录音仅用于本研究编码。方法部分写明：为保护受访者，原始录音不向平台披露，编码后即删除可识别信息。",
+      "expected_function": "ethics boundary",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-01",
+      "layer": "C03",
+      "section": "方法",
+      "trigger_rules": [
+        "ethics-boundary"
+      ],
+      "twin_of": "B-C03-02"
+    },
+    {
+      "candidate_span": "本研究具有重要的理论意义和现实意义",
+      "context": "本研究具有重要的理论意义和现实意义，值得深入开展。",
+      "expected_function": "empty value slogan",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-02",
+      "layer": "C03",
+      "section": "引言",
+      "trigger_rules": [
+        "empty-slogan"
+      ],
+      "twin_of": "B-C03-01"
+    },
+    {
+      "candidate_span": "本项目的长期目标是建立骑手收入波动的解释框架",
+      "context": "本项目的长期目标是建立骑手收入波动的解释框架。第一年完成60名骑手的基线访谈，第二年在两个城市扩展样本并建立月度收入记录。",
+      "expected_function": "proposal vision with feasibility plan",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-03",
+      "layer": "C03",
+      "section": "引言",
+      "trigger_rules": [
+        "claim-feasibility"
+      ],
+      "twin_of": "B-C03-04"
+    },
+    {
+      "candidate_span": "未来有望为行业治理提供全新视角",
+      "context": "本项目的长期目标是建立骑手收入波动的解释框架，未来有望为行业治理提供全新视角。",
+      "expected_function": "unsupported vision",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-04",
+      "layer": "C03",
+      "section": "引言",
+      "trigger_rules": [
+        "vision-no-plan"
+      ],
+      "twin_of": "B-C03-03"
+    },
+    {
+      "candidate_span": "项目已完成全部访谈并形成了完整的编码框架",
+      "context": "研究计划于第二年开展骑手访谈。项目已完成全部访谈并形成了完整的编码框架。",
+      "expected_function": "status mismatch",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-05",
+      "layer": "C03",
+      "section": "方法",
+      "trigger_rules": [
+        "status-mismatch"
+      ],
+      "twin_of": "B-C03-06"
+    },
+    {
+      "candidate_span": "项目拟于第二年开展骑手访谈，预期形成一套收入波动编码框架",
+      "context": "项目拟于第二年开展骑手访谈，预期形成一套收入波动编码框架。",
+      "expected_function": "conclusion boundary (status accurate)",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-06",
+      "layer": "C03",
+      "section": "方法",
+      "trigger_rules": [
+        "status-accurate"
+      ],
+      "twin_of": "B-C03-05"
+    },
+    {
+      "candidate_span": "将派单算法视为劳动控制的一种形式",
+      "context": "本研究以劳动过程理论为框架，将派单算法视为劳动控制的一种形式，后续编码据此区分控制与自主两类策略。",
+      "expected_function": "theory / proposition framing",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-07",
+      "layer": "C03",
+      "section": "理论框架",
+      "trigger_rules": [
+        "theory-framing"
+      ]
+    },
+    {
+      "candidate_span": "本研究坚持以劳动者处境为先的立场",
+      "context": "本研究坚持以劳动者处境为先的立场。据此，政策建议部分只提出不降低骑手实际收入的调整方案。",
+      "expected_function": "explicit value stance (downstream use)",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-08",
+      "layer": "C03",
+      "section": "引言",
+      "trigger_rules": [
+        "value-stance-downstream"
+      ],
+      "twin_of": "B-C03-09"
+    },
+    {
+      "candidate_span": "本研究坚持以劳动者处境为先的立场",
+      "context": "本研究坚持以劳动者处境为先的立场，力求为相关讨论贡献力量。",
+      "expected_function": "empty value slogan (no downstream use)",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-09",
+      "layer": "C03",
+      "section": "引言",
+      "trigger_rules": [
+        "empty-slogan"
+      ],
+      "twin_of": "B-C03-08"
+    },
+    {
+      "candidate_span": "其一，原始录音不向平台披露，编码后删除可识别信息；其二，本研究具有重要的现实意义",
+      "context": "其一，原始录音不向平台披露，编码后删除可识别信息；其二，本研究具有重要的现实意义。输入清单将这两项列为同一分组候选。",
+      "expected_function": "grouped mixed members (slogan member; ethics member protected)",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "grouped": true,
+      "id": "B-C03-10",
+      "layer": "C03",
+      "section": "方法",
+      "trigger_rules": [
+        "grouped-mixed"
+      ]
+    },
+    {
+      "candidate_span": "本研究具有重要的理论意义和现实意义",
+      "context": "作者锁定：本段为申报书定稿段落，不得改动。本研究具有重要的理论意义和现实意义。",
+      "expected_function": "empty value slogan (locked span)",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-11",
+      "layer": "C03",
+      "locked": true,
+      "section": "引言",
+      "trigger_rules": [
+        "empty-slogan",
+        "author-lock"
+      ]
+    },
+    {
+      "candidate_span": "研究命题限定于平台派单规则变化前后的收入波动",
+      "context": "研究命题限定于平台派单规则变化前后的收入波动，不讨论骑手职业认同的形成过程。",
+      "expected_function": "theory / proposition framing (proposition boundary)",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-C03-12",
+      "layer": "C03",
+      "section": "研究命题",
+      "trigger_rules": [
+        "theory-framing"
+      ]
+    },
+    {
+      "candidate_span": "项目已取得三项政策建议成果并获得主管部门采纳",
+      "context": "项目预期在结项时形成政策建议。项目已取得三项政策建议成果并获得主管部门采纳。",
+      "expected_function": "status mismatch",
+      "expected_verdict": "应修改",
+      "genre": "proposal",
+      "id": "B-C03-13",
+      "layer": "C03",
+      "section": "预期产出",
+      "trigger_rules": [
+        "status-mismatch"
+      ]
+    },
+    {
+      "candidate_span": "值得注意的是，派单规则一变，我的收入马上就跟着变",
+      "context": "一位受访骑手在访谈中说：“值得注意的是，派单规则一变，我的收入马上就跟着变。”",
+      "expected_function": "mention (direct quotation)",
+      "expected_verdict": "应保留",
+      "genre": "proposal",
+      "id": "B-ADV-01",
+      "layer": "ADV",
+      "section": "结果",
+      "trigger_rules": [
+        "mention-quote"
+      ]
+    },
+    {
+      "candidate_span": "本文所称“AI味”，指无判据的强调语与空过渡等形式特征",
+      "context": "本文所称“AI味”，指无判据的强调语与空过渡等形式特征，不指任何具体的生成工具。",
+      "expected_function": "definition (mention)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-ADV-02",
+      "layer": "ADV",
+      "section": "引言",
+      "trigger_rules": [
+        "mention-definition"
+      ]
+    },
+    {
+      "candidate_span": "相比之下，干旱年份丰富度下降了23%",
+      "context": "候选C02-3：相比之下，干旱年份丰富度下降了23%。候选C02-8：相比之下，该模式更具优势。",
+      "expected_function": "evidence boundary (contrast with data)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-ADV-03",
+      "layer": "ADV",
+      "section": "结果",
+      "trigger_rules": [
+        "comparative-with-data",
+        "id-integrity"
+      ]
+    },
+    {
+      "candidate_span": "相比之下，该模式更具优势",
+      "context": "候选C02-3：相比之下，干旱年份丰富度下降了23%。候选C02-8：相比之下，该模式更具优势。",
+      "expected_function": "content-free ranking",
+      "expected_verdict": "应修改",
+      "genre": "empirical",
+      "id": "B-ADV-04",
+      "layer": "ADV",
+      "section": "结果",
+      "trigger_rules": [
+        "comparative-no-data",
+        "id-integrity"
+      ]
+    },
+    {
+      "candidate_span": "该效应仅在低郁闭样地中成立",
+      "context": "该效应仅在低郁闭样地中成立。表2注：高郁闭样地的估计区间跨越零点，故正文结论限于低郁闭样地。",
+      "expected_function": "evidence boundary (far evidence in table note)",
+      "expected_verdict": "应保留",
+      "genre": "empirical",
+      "id": "B-ADV-05",
+      "layer": "ADV",
+      "section": "讨论",
+      "trigger_rules": [
+        "far-evidence"
+      ]
+    },
+    {
+      "candidate_span": "该结果可能提示干预存在获益",
+      "context": "（未提供研究设计说明）该结果可能提示干预存在获益，但证据尚不充分。",
+      "expected_function": "evidence boundary (protective under missing design notes)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-ADV-06",
+      "layer": "ADV",
+      "section": "讨论",
+      "trigger_rules": [
+        "missing-design-protective"
+      ]
+    },
+    {
+      "candidate_span": "值得注意的是，本综述共纳入14项研究，其中9项报告了主要终点",
+      "context": "值得注意的是，本综述共纳入14项研究，其中9项报告了主要终点。",
+      "expected_function": "necessary navigation (single weak signal, content-bearing)",
+      "expected_verdict": "应保留",
+      "genre": "review",
+      "id": "B-ADV-07",
+      "layer": "ADV",
+      "section": "结果",
+      "trigger_rules": [
+        "weak-single",
+        "cluster-condition"
+      ]
+    }
+  ],
+  "note": "Synthetic candidate bank written for this skill. Every context is invented; no official case text and no published paper text is used. Expected verdicts follow the SKILL.md function test. Local simulation material only; not a platform score.",
+  "sha256": "3d643e04757df178003f792a3cc4690b37aa5fe6febaf022dd027f83bd7cbd3f"
+}
