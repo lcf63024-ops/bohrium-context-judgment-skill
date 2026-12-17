@@ -65,7 +65,7 @@ def has_digit(text):
 
 
 def judge_skill(e):
-    """Proxy judge implementing the SKILL.md v3 criteria as text rules.
+    """Proxy judge implementing the SKILL.md v3.1 criteria as text rules.
 
     Reads only context, candidate span, genre, section, and grouping —
     never the expected fields. Returns (verdict, function, rule_fired,
@@ -79,7 +79,7 @@ def judge_skill(e):
 
     # 1-2. mention: quotation / definition
     if f"“{span[:6]}" in ctx or "访谈中说" in ctx:
-        return keep("definition / mention protection", "mention-quote", "豁免：mention（引文内表达不算命中）。")
+        return keep("mention / coding label", "mention-quote", "豁免：mention（引文内被讨论的短语不算命中，功能命名为 mention / coding label）。")
     if "所称" in span or "定义为" in span:
         return keep("definition", "mention-definition", "豁免：mention（被定义的术语不算命中）。")
     # 3. grouped mixed members: one verdict, per-member direction
@@ -141,10 +141,14 @@ def judge_skill(e):
             return keep("evidence boundary", "comparative-with-data", "豁免：证据在场（同句带数据）。")
         return revise("content-free ranking", "comparative-no-data",
             "清理包装：清除无判据的比较宣称；不可丢失：被比较对象与正文已报告的结果。")
-    # 17. attribution
+    # 17. attribution (v3.1 support window: candidate sentence plus
+    # adjacent same-paragraph sentences carrying the same claim)
     if "研究表明" in span or "研究显示" in span:
-        if re.search(r"\[\d+\]", sent):
-            return keep("attribution with evidence present", "evidence-presence", "豁免：证据在场（同句带引用）。")
+        sents = re.split(r"[。；]", ctx)
+        idx = next((i for i, s in enumerate(sents) if span[:8] in s), 0)
+        window = "".join(sents[max(0, idx - 1): idx + 2])
+        if re.search(r"\[\d+(?:[,\-–]\d+)*\]", window):
+            return keep("attribution with evidence present", "evidence-presence", "豁免：证据在场（候选句或同段相邻句带引用）。")
         return revise("unsupported attribution", "attribution-no-citation",
             "补限定：无引用归因须补回可回查的引用依据；不可丢失：作者自身的结果陈述。")
     # 18. restatements
@@ -255,6 +259,18 @@ for ex in EXEMPTIONS:
     carveout[ex] = {"n": len(sub), "prevented_false_positives": prevented,
                     "killed_true_hits": killed}
 
+# Protected-class false-revise rate (v3.1 patch 5 report line): entries whose
+# expected keep-function is definition / method order / evidence boundary
+# must never be revised (severe-harm cap guard).
+PROTECTED_FN = ("definition", "method order", "evidence boundary",
+                "定义", "方法顺序", "证据边界")
+protected = [r for r, e in zip(rows, entries)
+             if e["expected_verdict"] == "应保留"
+             and any(m in e["expected_function"] for m in PROTECTED_FN)]
+protected_fp = [r["id"] for r in protected if r["skill"] == "应修改"]
+check("bank: protected-class false-revise rate is zero", not protected_fp,
+      f"{len(protected_fp)}/{len(protected)} {protected_fp}")
+
 # ------------------------------------------------- validator assertions
 result = {
     "case_id": "BANK",
@@ -356,9 +372,10 @@ check("S1: outer fields complete",
 ab = {
     "method": ("Local A/B proxy comparison on the synthetic candidate bank. "
                "A = form-only baseline (pattern match in span => revise). "
-               "B = deterministic proxy judge implementing the SKILL.md v3 "
-               "criteria (function test, exemptions, verb ladder, proposal "
-               "criteria) over context text only. Bank version and sha256 "
+               "B = deterministic proxy judge implementing the SKILL.md v3.1 "
+               "criteria (function test, exemptions incl. the widened "
+               "attribution support window and mention naming, verb ladder, "
+               "proposal criteria) over context text only. Bank version and sha256 "
                "pinned in candidate_bank.json. Local simulation; not a "
                "platform score and not an independent model run."),
     "bank_version": bank["bank_version"],
@@ -373,6 +390,9 @@ ab = {
     "per_layer": per_layer,
     "per_rule": per_rule,
     "exemption_carveout": carveout,
+    "protected_class": {"n": len(protected),
+                        "false_revise_ids": protected_fp,
+                        "false_revise_rate": round(len(protected_fp) / len(protected), 4) if protected else 0},
     "rows": [{"id": r["id"], "expected": r["expected"], "skill": r["skill"],
               "baseline": r["baseline"], "rule_fired": r["rule_fired"]} for r in rows],
 }
@@ -387,4 +407,5 @@ print(f"{passed}/{len(checks)} checks passed")
 for c in checks:
     print(("PASS " if c["pass"] else "FAIL ") + c["check"] + (f" [{c['detail']}]" if c["detail"] else ""))
 print(f"bank A/B (local simulation): skill {b_correct}/{n} vs baseline {a_correct}/{n}; FP={fp} FN={fn}")
+print(f"protected-class false-revise rate: {len(protected_fp)}/{len(protected)} (definition/method/evidence-boundary keeps)")
 sys.exit(0 if passed == len(checks) else 1)

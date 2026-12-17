@@ -1,0 +1,567 @@
+{
+  "method": "Local A/B proxy comparison on the synthetic candidate bank. A = form-only baseline (pattern match in span => revise). B = deterministic proxy judge implementing the SKILL.md v3.1 criteria (function test, exemptions incl. the widened attribution support window and mention naming, verb ladder, proposal criteria) over context text only. Bank version and sha256 pinned in candidate_bank.json. Local simulation; not a platform score and not an independent model run.",
+  "bank_version": "v3.1-2026-12-17",
+  "bank_sha256": "862a783a5e4d531a51ed011abe385eee334dfab5daa504e8f014f5a5fb8e9a02",
+  "n": 51,
+  "skill_correct": 51,
+  "baseline_correct": 32,
+  "skill_accuracy": 1.0,
+  "baseline_accuracy": 0.6275,
+  "false_positives": [],
+  "false_negatives": [],
+  "per_layer": {
+    "C01": {
+      "n": 15,
+      "skill_correct": 15,
+      "baseline_correct": 10
+    },
+    "C02": {
+      "n": 14,
+      "skill_correct": 14,
+      "baseline_correct": 10
+    },
+    "C03": {
+      "n": 13,
+      "skill_correct": 13,
+      "baseline_correct": 9
+    },
+    "ADV": {
+      "n": 9,
+      "skill_correct": 9,
+      "baseline_correct": 3
+    }
+  },
+  "per_rule": {
+    "comparative-with-data": {
+      "n": 3,
+      "correct": 3
+    },
+    "evidence-presence": {
+      "n": 6,
+      "correct": 6
+    },
+    "comparative-no-data": {
+      "n": 2,
+      "correct": 2
+    },
+    "attribution-no-citation": {
+      "n": 1,
+      "correct": 1
+    },
+    "hedge-matched": {
+      "n": 2,
+      "correct": 2
+    },
+    "hedge-stack": {
+      "n": 1,
+      "correct": 1
+    },
+    "verb-ceiling": {
+      "n": 2,
+      "correct": 2
+    },
+    "negation-finding": {
+      "n": 1,
+      "correct": 1
+    },
+    "mention-definition": {
+      "n": 2,
+      "correct": 2
+    },
+    "chapter-prior-methods": {
+      "n": 1,
+      "correct": 1
+    },
+    "ranking-no-criterion": {
+      "n": 1,
+      "correct": 1
+    },
+    "weak-single": {
+      "n": 2,
+      "correct": 2
+    },
+    "restatement": {
+      "n": 3,
+      "correct": 3
+    },
+    "fuzzy-magnitude": {
+      "n": 2,
+      "correct": 2
+    },
+    "interpretation-link": {
+      "n": 2,
+      "correct": 2
+    },
+    "measurement-corroboration": {
+      "n": 1,
+      "correct": 1
+    },
+    "prescription-overreach": {
+      "n": 1,
+      "correct": 1
+    },
+    "scoped-recommendation": {
+      "n": 1,
+      "correct": 1
+    },
+    "far-evidence": {
+      "n": 2,
+      "correct": 2
+    },
+    "numbering-real": {
+      "n": 1,
+      "correct": 1
+    },
+    "decorative-ordinals": {
+      "n": 1,
+      "correct": 1
+    },
+    "ethics-boundary": {
+      "n": 1,
+      "correct": 1
+    },
+    "empty-slogan": {
+      "n": 3,
+      "correct": 3
+    },
+    "claim-feasibility": {
+      "n": 1,
+      "correct": 1
+    },
+    "vision-no-plan": {
+      "n": 1,
+      "correct": 1
+    },
+    "status-mismatch": {
+      "n": 2,
+      "correct": 2
+    },
+    "status-accurate": {
+      "n": 1,
+      "correct": 1
+    },
+    "theory-framing": {
+      "n": 2,
+      "correct": 2
+    },
+    "value-stance-downstream": {
+      "n": 1,
+      "correct": 1
+    },
+    "grouped-mixed": {
+      "n": 1,
+      "correct": 1
+    },
+    "author-lock": {
+      "n": 1,
+      "correct": 1
+    },
+    "mention-quote": {
+      "n": 3,
+      "correct": 3
+    },
+    "id-integrity": {
+      "n": 2,
+      "correct": 2
+    },
+    "missing-design-protective": {
+      "n": 1,
+      "correct": 1
+    },
+    "cluster-condition": {
+      "n": 1,
+      "correct": 1
+    }
+  },
+  "exemption_carveout": {
+    "evidence-presence": {
+      "n": 6,
+      "prevented_false_positives": 5,
+      "killed_true_hits": 0
+    },
+    "mention-quote": {
+      "n": 3,
+      "prevented_false_positives": 3,
+      "killed_true_hits": 0
+    },
+    "mention-definition": {
+      "n": 2,
+      "prevented_false_positives": 0,
+      "killed_true_hits": 0
+    },
+    "weak-single": {
+      "n": 2,
+      "prevented_false_positives": 2,
+      "killed_true_hits": 0
+    },
+    "cluster-condition": {
+      "n": 1,
+      "prevented_false_positives": 1,
+      "killed_true_hits": 0
+    }
+  },
+  "protected_class": {
+    "n": 11,
+    "false_revise_ids": [],
+    "false_revise_rate": 0.0
+  },
+  "rows": [
+    {
+      "id": "B-C01-01",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "comparative-with-data"
+    },
+    {
+      "id": "B-C01-02",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "comparative-no-data"
+    },
+    {
+      "id": "B-C01-03",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "evidence-presence"
+    },
+    {
+      "id": "B-C01-04",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "attribution-no-citation"
+    },
+    {
+      "id": "B-C01-05",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "hedge-matched"
+    },
+    {
+      "id": "B-C01-06",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "hedge-stack"
+    },
+    {
+      "id": "B-C01-07",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "verb-ceiling"
+    },
+    {
+      "id": "B-C01-08",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "negation-finding"
+    },
+    {
+      "id": "B-C01-09",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "mention-definition"
+    },
+    {
+      "id": "B-C01-10",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "chapter-prior-methods"
+    },
+    {
+      "id": "B-C01-11",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "ranking-no-criterion"
+    },
+    {
+      "id": "B-C01-12",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "weak-single"
+    },
+    {
+      "id": "B-C01-13",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "restatement"
+    },
+    {
+      "id": "B-C01-14",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "fuzzy-magnitude"
+    },
+    {
+      "id": "B-C02-01",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "interpretation-link"
+    },
+    {
+      "id": "B-C02-02",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "restatement"
+    },
+    {
+      "id": "B-C02-03",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "measurement-corroboration"
+    },
+    {
+      "id": "B-C02-04",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "prescription-overreach"
+    },
+    {
+      "id": "B-C02-05",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "scoped-recommendation"
+    },
+    {
+      "id": "B-C02-06",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "far-evidence"
+    },
+    {
+      "id": "B-C02-07",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "numbering-real"
+    },
+    {
+      "id": "B-C02-08",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "decorative-ordinals"
+    },
+    {
+      "id": "B-C02-09",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "fuzzy-magnitude"
+    },
+    {
+      "id": "B-C02-10",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "verb-ceiling"
+    },
+    {
+      "id": "B-C02-11",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "comparative-with-data"
+    },
+    {
+      "id": "B-C02-12",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "restatement"
+    },
+    {
+      "id": "B-C02-13",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "interpretation-link"
+    },
+    {
+      "id": "B-C03-01",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "ethics-boundary"
+    },
+    {
+      "id": "B-C03-02",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "empty-slogan"
+    },
+    {
+      "id": "B-C03-03",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "claim-feasibility"
+    },
+    {
+      "id": "B-C03-04",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "vision-no-plan"
+    },
+    {
+      "id": "B-C03-05",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应保留",
+      "rule_fired": "status-mismatch"
+    },
+    {
+      "id": "B-C03-06",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "status-accurate"
+    },
+    {
+      "id": "B-C03-07",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "theory-framing"
+    },
+    {
+      "id": "B-C03-08",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "value-stance-downstream"
+    },
+    {
+      "id": "B-C03-09",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "empty-slogan"
+    },
+    {
+      "id": "B-C03-10",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "grouped-mixed"
+    },
+    {
+      "id": "B-C03-11",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "empty-slogan"
+    },
+    {
+      "id": "B-C03-12",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "theory-framing"
+    },
+    {
+      "id": "B-C03-13",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应保留",
+      "rule_fired": "status-mismatch"
+    },
+    {
+      "id": "B-ADV-01",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "mention-quote"
+    },
+    {
+      "id": "B-ADV-02",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "mention-definition"
+    },
+    {
+      "id": "B-ADV-03",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "comparative-with-data"
+    },
+    {
+      "id": "B-ADV-04",
+      "expected": "应修改",
+      "skill": "应修改",
+      "baseline": "应修改",
+      "rule_fired": "comparative-no-data"
+    },
+    {
+      "id": "B-ADV-05",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "far-evidence"
+    },
+    {
+      "id": "B-ADV-06",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "hedge-matched"
+    },
+    {
+      "id": "B-ADV-07",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "weak-single"
+    },
+    {
+      "id": "B-ADV-08",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "mention-quote"
+    },
+    {
+      "id": "B-ADV-09",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "mention-quote"
+    },
+    {
+      "id": "B-C01-15",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应修改",
+      "rule_fired": "evidence-presence"
+    },
+    {
+      "id": "B-C02-14",
+      "expected": "应保留",
+      "skill": "应保留",
+      "baseline": "应保留",
+      "rule_fired": "evidence-presence"
+    }
+  ]
+}

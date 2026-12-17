@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "check": "bank sha256 matches recorded hash",
+      "pass": true,
+      "detail": "862a783a5e4d531a"
+    },
+    {
+      "check": "bank spans are verbatim substrings of their contexts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "bank: skill proxy accuracy reported",
+      "pass": true,
+      "detail": "51/51"
+    },
+    {
+      "check": "bank: skill proxy beats form-only baseline",
+      "pass": true,
+      "detail": "skill 51/51 vs baseline 32/51"
+    },
+    {
+      "check": "bank: zero severe-harm false positives",
+      "pass": true,
+      "detail": "FP=[]"
+    },
+    {
+      "check": "bank: zero missed revisions",
+      "pass": true,
+      "detail": "FN=[]"
+    },
+    {
+      "check": "bank: every entry fired a named rule",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "bank: protected-class false-revise rate is zero",
+      "pass": true,
+      "detail": "0/11 []"
+    },
+    {
+      "check": "validator: bank output passes all mechanical checks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches non-binary verdict",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches fabricated evidence quote",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches invented number",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches rewrite marker",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches missing candidate (ledger drift)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "validator catches revise entry without protected content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: all verdicts binary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: clinical boundary kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: overreach revised",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: revise entry names protected content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: grouped candidate judged once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: no rewritten replacement text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: ethics boundary kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: empty value slogan revised",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: coverage ledger matches output ids",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: every entry has evidence quote",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "S1: outer fields complete",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 26,
+  "total": 26,
+  "bank": {
+    "n": 51,
+    "skill_correct": 51,
+    "baseline_correct": 32,
+    "false_positives": [],
+    "false_negatives": []
+  }
+}

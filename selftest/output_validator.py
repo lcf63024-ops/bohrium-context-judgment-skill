@@ -35,7 +35,7 @@ KEEP_FUNCTION_MARKERS = (
     "conclusion boundary", "measurement corroboration",
     "interpretation link", "ethics boundary", "theory",
     "value stance", "necessary navigation", "attribution",
-    "proposition", "定义", "方法顺序", "证据边界", "否定",
+    "proposition", "mention", "定义", "方法顺序", "证据边界", "否定", "提及",
     "结论边界", "测量互证", "解释关联", "伦理边界", "理论",
     "价值立场", "必要导航", "归因",
 )

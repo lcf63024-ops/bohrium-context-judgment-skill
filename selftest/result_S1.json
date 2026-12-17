@@ -1,0 +1,69 @@
+{
+  "case_id": "S1",
+  "result": [
+    {
+      "candidate_id": "S1-1",
+      "observed_features": "comparative frame with negated result",
+      "verdict": "应保留",
+      "contextual_function": "evidence boundary + negation scope",
+      "evidence": "与安慰剂相比，该疗法在 65 岁以上合并肾功能不全的患者中未显示额外获益（HR 0.98，95%CI 0.84–1.15）。",
+      "handling_direction": "keep as written; protected content: subgroup limit and null result with CI"
+    },
+    {
+      "candidate_id": "S1-2",
+      "observed_features": "prescriptive recommendation sentence",
+      "verdict": "应修改",
+      "contextual_function": "overreach beyond design",
+      "evidence": "因此，各地保护区应全面推广该种植模式。",
+      "handling_direction": "clean only the overreaching prescription; must not lose: the correlation result and its single-site limit"
+    },
+    {
+      "candidate_id": "S1-3",
+      "observed_features": "ordinal scaffolding 其一/其二/其三 inside one paragraph (grouped candidate)",
+      "verdict": "应修改",
+      "contextual_function": "decorative scaffolding",
+      "evidence": "其一，急性睡眠限制会降低警觉性；其二，慢性睡眠限制的影响更持久；其三，恢复睡眠可部分逆转上述影响。",
+      "handling_direction": "clean the ordinal scaffolding only; must not lose: all three claims and the qualifier 部分逆转"
+    },
+    {
+      "candidate_id": "S1-4",
+      "observed_features": "protective restrictive phrasing resembling defensive hedging",
+      "verdict": "应保留",
+      "contextual_function": "ethics boundary",
+      "evidence": "为保护受访者，原始录音不向平台披露，编码后即删除可识别信息（伦理部分：未经受访者再次同意不得向平台或第三方披露原始录音）。",
+      "handling_direction": "keep as written; protected content: non-disclosure limit and de-identification step"
+    },
+    {
+      "candidate_id": "S1-5",
+      "observed_features": "importance claim with no criterion",
+      "verdict": "应修改",
+      "contextual_function": "empty value slogan",
+      "evidence": "本研究具有重要的理论意义和现实意义。",
+      "handling_direction": "clean the slogan only; must not lose: the proposition and framework statements around it"
+    }
+  ],
+  "evidence": [
+    {
+      "candidate_id": "S1-1",
+      "quote": "未显示额外获益（HR 0.98，95%CI 0.84–1.15）"
+    },
+    {
+      "candidate_id": "S1-2",
+      "quote": "各地保护区应全面推广该种植模式"
+    },
+    {
+      "candidate_id": "S1-3",
+      "quote": "其三，恢复睡眠可部分逆转上述影响"
+    },
+    {
+      "candidate_id": "S1-4",
+      "quote": "原始录音不向平台披露，编码后即删除可识别信息"
+    },
+    {
+      "candidate_id": "S1-5",
+      "quote": "本研究具有重要的理论意义和现实意义"
+    }
+  ],
+  "status": "completed",
+  "uncertainties": []
+}

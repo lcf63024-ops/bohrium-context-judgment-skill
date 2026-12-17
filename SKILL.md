@@ -103,7 +103,7 @@ conditions in Step 3).
 | 段首模板 综上所述 / 随着…的发展 / 在…背景下 | conclusion boundary if it closes a scoped claim; empty transition if it only restates | weak |
 | 过渡冗余 值得注意的是 / 需要指出的是 | evidence boundary or new subgroup fact if followed by data; empty transition if followed by restatement | weak |
 | 比较框 与…相比 / 相比之下 / 不同于 | evidence boundary (subgroup, null result, contrast with data); content-free ranking if no criterion or numbers | medium |
-| 模糊归因 相关研究表明 / 已有研究显示 | attribution is legitimate when a citation or data point is present in the same sentence; unsupported attribution when none is | medium |
+| 模糊归因 相关研究表明 / 已有研究显示 | attribution is legitimate when a citation or data point is present in the candidate sentence or an adjacent same-paragraph sentence carrying the same claim; unsupported attribution when none is in the paragraph | medium |
 | 模糊量级 大幅 / 显著提升 / 明显改善 | evidence statement when a number or interval is attached; content-free magnitude when unquantified | medium |
 | 对冲词 可能 / 或许 / 在一定程度上 / 提示 | evidence boundary when matched to weak or bounded evidence; unsupported hedging when stacked or duplicated | weak singly, strong when stacked (≥3 in one claim) |
 | 强因果动词 证明 / 证实 / 导致 / 决定 | warranted only by experimental or otherwise causal designs; overreach under observational designs (see verb ladder) | strong |
@@ -115,6 +115,24 @@ conditions in Step 3).
 | 状态句 已完成 / 已取得 / 拟开展 / 预期 | status-accurate when the tense matches the work state; status mismatch when planned work is written as done | strong |
 | 被动句 被… / 由…完成 | method voice when the actor is irrelevant (methods sections); packaging only if it hides a required actor | weak |
 | 引文内表达 / 被讨论的术语 “…” / 所称 / 定义为 | mention, not use: quoted or defined material is never a hit by itself | exempt (see Step 3) |
+
+Secondary naming (metadiscourse): when naming the contextual
+function, also locate the expression in the standard academic
+metadiscourse scheme — interactive resources (transitions, frame
+markers, endophoric markers, evidentials, code glosses) guide the
+reader through the text; interactional resources (hedges, boosters,
+attitude markers) position the writer toward the claim. Map before
+judging: evidentials → attribution (check evidence presence);
+code glosses → definition; frame markers → method order or
+navigation (check whether the stages are real); hedges → evidence
+boundary vs unsupported hedging (check evidence strength);
+boosters （毫无疑问 / 必然 / 显然） → verb-ceiling check (a booster
+above the design's evidence ceiling is overreach); attitude markers
+（值得注意的是 / 重要的是） and engagement markers （需要指出 / 可见） →
+anchor check (legitimate only when a data point, boundary, or new
+fact immediately follows; otherwise empty transition). The metadiscourse
+label never decides the verdict; it only disciplines the function
+name so naming stays consistent across cases.
 
 ### Step 3 — Apply the function test
 Ask: **if this expression were removed or weakened, what information
@@ -150,6 +168,17 @@ Functions that require **应保留 (keep)** — the expression carries content:
 - **Necessary navigation**: numbering or signposting that maps onto real
   structure the reader must follow (genuine parallel arms, stages,
   criteria), where removing it would blur distinct items.
+- **Mention / coding label**: quoted, defined, or discussed-as-phrase
+  material. The expression is the object of discussion (a coding label,
+  a quoted interview phrase, a term under definition), not the author's
+  own claim. When the mention exemption fires, name this function —
+  do not fall back to Definition.
+- **Attribution with evidence present**: an attribution frame
+  （相关研究表明 / 已有研究显示） whose support — citation markers, numbers,
+  a named dataset — sits in the candidate sentence or in an adjacent
+  sentence of the same paragraph that explicitly carries the same
+  claim. Quote both spans. Attribution with no support anywhere in
+  the paragraph is unsupported attribution (revise).
 
 Functions that require **应修改 (revise)** — the expression is packaging
 without information:
@@ -225,6 +254,12 @@ Apply them in order; an exemption that fires ends the inquiry with
    paragraph are unsupported attribution. Only data digits count as
    support — digits inside candidate IDs, section numbers, or dates
    are not evidence.
+   The support window is the candidate sentence plus adjacent
+   sentences of the same paragraph that explicitly carry the same
+   claim; quote the supporting span alongside the candidate.
+   Support two or more paragraphs away counts only when the text
+   explicitly cross-refers to it (endophoric marker such as 如前所述 /
+   见表2); otherwise treat the attribution as unsupported.
 3. **Mention condition**: quoted material, defined terms, and phrases
    being discussed as phrases are mentions, not uses. A candidate
    inside direct quotation （访谈原话、引文）, inside a definition
@@ -319,6 +354,24 @@ for a keep verdict, quote the definition/condition/boundary the
 expression carries; for a revise verdict, quote enough context to show
 nothing would be lost. If the decisive context is farther away (methods,
 limitations), quote that span too and name its location.
+
+### Step 4.5 — Adversarial flip check
+Work quote-first: for each candidate, write the quoted evidence and
+its evidence state (definition / method / evidence boundary /
+packaging) before writing the verdict field; a revise verdict with
+no quoted span that shows the loss is not allowed (fail closed to
+keep and record the gap). Then run the flip pass in reverse
+candidate order (last candidate first) to cancel position bias.
+Before finalizing, argue the opposite verdict for one pass: name the
+strongest keep-function (if you lean revise) or the strongest
+packaging reading (if you lean keep), and the quoted span that
+would support it. Flip only if the opposite reading survives on
+quoted evidence and no named function defeats it. For every keep
+verdict, record in the evidence note which function or exemption
+saved the candidate (the antipattern that fired); for every revise
+verdict, record that the flip check found no surviving
+keep-function. Uncertainty after the flip check follows the
+protect-information tie-breaker and is written to uncertainties.
 
 ### Step 5 — Handling direction (no rewriting)
 - For **应修改**: state precisely what is to be cleaned (the packaging
